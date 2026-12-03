@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontmoet de Oudegracht – Het Utrechts Archief</title>
+  <meta name="description" content="Interactieve webapplicatie bij de tentoonstelling Ontmoet de Oudegracht van Het Utrechts Archief.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="logo" href="./" aria-label="Het Utrechts Archief – naar het begin">
+      <!-- TODO: vervang door echt logo (SVG) uit huisstijl -->
+      <img src="img/logo-hua.svg" alt="Het Utrechts Archief" width="180" height="48">
+    </a>
+
+    <h1 class="site-title">Ontmoet de Oudegracht</h1>
+
+    <div class="header-actions">
+      <button type="button" class="btn" id="btn-lang" lang="en" aria-label="Switch to English">EN</button>
+      <button type="button" class="btn" id="btn-info" aria-haspopup="dialog">
+        <span aria-hidden="true">ⓘ</span> Info
+      </button>
+    </div>
+  </header>
+
+  <!-- HOOFDINHOUD -->
+  <main id="main" class="stage">
+    <section class="video-wrap" aria-label="Filmbeelden van de Oudegracht">
+      <video id="video" playsinline muted loop preload="metadata" poster="img/poster.jpg">
+        <source src="media/oudegracht.mp4" type="video/mp4">
+        <!-- TODO: ondertitels/audiodescriptie voor WCAG -->
+        <track kind="captions" src="media/oudegracht-nl.vtt" srclang="nl" label="Nederlands" default>
+        Je browser ondersteunt geen video.
+      </video>
+
+      <!-- Zijknoppen (geen hover, wel touch) -->
+      <button type="button" class="nav-btn nav-prev" id="btn-prev" aria-label="Vorige plek">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button type="button" class="nav-btn nav-next" id="btn-next" aria-label="Volgende plek">
+        <span aria-hidden="true">›</span>
+      </button>
+
+      <!-- Infokaart bij huidige plek -->
+      <article class="info-card" aria-live="polite" aria-atomic="true">
+        <h2 id="spot-title">Titel van de plek</h2>
+        <p id="spot-text">Korte uitleg over wat je hier ziet. Wordt gevuld vanuit het CMS.</p>
+      </article>
+    </section>
+
+    <!-- Besturing -->
+    <div class="controls" role="group" aria-label="Videobesturing">
+      <button type="button" class="btn btn-round" id="btn-play" aria-pressed="false" aria-label="Afspelen">
+        <span aria-hidden="true">▶</span>
+      </button>
+      <button type="button" class="btn btn-round" id="btn-sound" aria-pressed="false" aria-label="Geluid aanzetten">
+        <span aria-hidden="true">🔇</span>
+      </button>
+    </div>
+
+    <!-- Mini-map -->
+    <nav class="minimap" aria-label="Plattegrond Oudegracht">
+      <ol id="minimap-list">
+        <li><button type="button" class="map-dot" data-index="0" aria-label="Plek 1" aria-current="true"></button></li>
+        <li><button type="button" class="map-dot" data-index="1" aria-label="Plek 2"></button></li>
+        <li><button type="button" class="map-dot" data-index="2" aria-label="Plek 3"></button></li>
+        <li><button type="button" class="map-dot" data-index="3" aria-label="Plek 4"></button></li>
+        <li><button type="button" class="map-dot" data-index="4" aria-label="Plek 5"></button></li>
+      </ol>
+    </nav>
+  </main>
+
+  <!-- POP-UP: INTRO -->
+  <dialog id="dialog-intro" aria-labelledby="intro-title">
+    <h2 id="intro-title">Welkom bij Ontmoet de Oudegracht</h2>
+    <p>Reis door de tijd langs de Oudegracht in Utrecht, aan de hand van oude filmbeelden uit de collectie van Het Utrechts Archief.</p>
+    <ul>
+      <li>Gebruik de pijlen links en rechts om verder te gaan.</li>
+      <li>Tik op een stip in de plattegrond om naar een plek te springen.</li>
+      <li>Zet het geluid aan voor geluiden van de gracht.</li>
+    </ul>
+    <button type="button" class="btn btn-primary" id="btn-start">Start</button>
+  </dialog>
+
+  <!-- POP-UP: COLOFON -->
+  <dialog id="dialog-info" aria-labelledby="info-title">
+    <h2 id="info-title">Over deze applicatie</h2>
+    <h3>Het Utrechts Archief</h3>
+    <p>Algemene informatie over Het Utrechts Archief. <!-- TODO tekst --></p>
+    <h3>De applicatie</h3>
+    <p>Gemaakt voor de tentoonstelling ‘Ontmoet de Oudegracht’ (maart 2027), ter ere van 900 jaar Oudegracht.</p>
+    <h3>Makers</h3>
+    <p>Rachael Schaap, Grafisch Lyceum Utrecht <!-- TODO: teamnaam/duo --></p>
+    <button type="button" class="btn btn-primary" id="btn-info-close">Sluiten</button>
+  </dialog>
+</body>
+</html>
