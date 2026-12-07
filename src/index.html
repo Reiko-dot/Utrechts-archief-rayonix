@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontmoet de Oudegracht – Het Utrechts Archief</title>
+  <meta name="description" content="Vaar in een interactieve film langs de Utrechtse Oudegracht en ontdek de bruggen en plekken, met beelden uit de collectie van Het Utrechts Archief.">
+  <meta name="theme-color" content="#002458">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#viewport" data-i18n="skip">Ga naar de film</a>
+
+  <!-- ===== KOP ===== -->
+  <header class="site-header">
+    <a class="logo" href="./" data-i18n-aria="logoLabel" aria-label="Het Utrechts Archief, naar het begin">
+      <img id="logo-img" src="img/logo-hua.svg" alt="Het Utrechts Archief" height="64">
+    </a>
+
+    <h1 class="site-title">
+      <span class="t-main" data-i18n="title">Ontmoet de Oudegracht</span>
+      <span class="t-sub" data-i18n="subtitle">900 jaar Oudegracht · film uit de collectie</span>
+    </h1>
+
+    <div class="mosaic" aria-hidden="true">
+      <span class="c-navy"></span><span class="c-beige"></span><span class="c-gold"></span><span class="c-taupe"></span>
+      <span class="c-lilac"></span><span class="c-navy"></span><span class="c-beige"></span><span class="c-slate"></span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-light" id="btn-lang" lang="en">English</button>
+      <button type="button" class="btn btn-light" id="btn-info" aria-haspopup="dialog">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="10.8" y="10.5" width="2.4" height="7" fill="currentColor"/><rect x="10.8" y="6.5" width="2.4" height="2.4" fill="currentColor"/></svg>
+        <span data-i18n="info">Info</span>
+      </button>
+    </div>
+  </header>
+  <div class="slashes" aria-hidden="true"></div>
+
+  <!-- ===== PODIUM ===== -->
+  <main class="stage">
+    <section id="viewport" class="viewport" tabindex="0" role="region" data-i18n-aria="viewportLabel" aria-label="Film van de Oudegracht">
+      <div id="world" class="world">
+        <video id="video" muted loop playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true">
+          <source src="media/oudegracht.mp4" type="video/mp4">
+        </video>
+        <div id="hotspots" class="hotspots"></div>
+      </div>
+
+      <!-- Zoom -->
+      <div class="zoom-controls" role="group" data-i18n-aria="zoomGroup" aria-label="Zoom">
+        <button type="button" class="btn btn-icon" id="btn-zoom-in" data-i18n-aria="zoomIn" aria-label="Inzoomen">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-zoom-out" data-i18n-aria="zoomOut" aria-label="Uitzoomen">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2H4z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-zoom-reset" data-i18n-aria="zoomReset" aria-label="Zoom herstellen">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <!-- Vorige / volgende plek -->
+      <button type="button" class="btn btn-side btn-prev" id="btn-prev" data-i18n-aria="prevPlace" aria-label="Vorige plek">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5 7 12l8.5 8.5 1.8-1.8L10.6 12l6.7-6.7z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="btn btn-side btn-next" id="btn-next" data-i18n-aria="nextPlace" aria-label="Volgende plek">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 7 5.3 13.4 12 7 18.7l1.5 1.8L17 12z" fill="currentColor"/></svg>
+      </button>
+
+      <!-- Wat zie je nu? -->
+      <article id="caption" class="caption" aria-live="polite" aria-atomic="true">
+        <span class="chip" id="cap-chip"></span>
+        <div class="cap-body">
+          <h2 id="cap-title"></h2>
+          <p id="cap-teaser"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="cap-more" data-i18n="more">Lees meer</button>
+      </article>
+
+      <p class="sr-only" id="sr-note" data-i18n="srNote">De film is een stomme film zonder geluid. Alle informatie bij de plekken staat als tekst in de informatievensters.</p>
+    </section>
+
+    <!-- Foutmelding als de data niet geladen kan worden -->
+    <p id="fatal" class="fatal" role="alert" hidden></p>
+  </main>
+
+  <!-- ===== ONDERBALK: bediening + mini-map ===== -->
+  <footer class="dock">
+    <div class="dock-controls">
+      <button type="button" class="btn btn-primary btn-round" id="btn-play" data-i18n-aria="play" aria-label="Afspelen">
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-round" id="btn-sound" data-i18n-aria="soundOn" aria-label="Geluid aanzetten">
+        <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>
+        <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>
+      </button>
+    </div>
+
+    <nav class="minimap" id="minimap" data-i18n-aria="mapLabel" aria-label="Route langs de Oudegracht">
+      <div class="rail" id="rail">
+        <div class="pin" id="pin" aria-hidden="true"></div>
+        <div class="track" aria-hidden="true"><div class="track-fill" id="track-fill"></div></div>
+        <ol class="nodes" id="nodes"></ol>
+      </div>
+      <!-- Toetsenbord/screenreader-alternatief voor het slepen -->
+      <input type="range" class="route-slider sr-only" id="route-slider" min="0" max="1000" step="1" value="0" data-i18n-aria="sliderLabel" aria-label="Positie op de route">
+    </nav>
+  </footer>
+
+  <!-- ===== INFOVENSTER BIJ EEN PLEK ===== -->
+  <dialog id="panel" class="panel" aria-labelledby="panel-title">
+    <header class="panel-head">
+      <span class="chip" id="panel-chip"></span>
+      <h2 id="panel-title"></h2>
+      <button type="button" class="btn btn-icon" id="panel-close" data-i18n-aria="close" aria-label="Sluiten">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 4 6.5 6.5L18.5 4 20 5.5 13.5 12 20 18.5 18.5 20 12 13.5 5.5 20 4 18.5 10.5 12 4 5.5z" fill="currentColor"/></svg>
+      </button>
+    </header>
+    <div class="panel-body">
+      <div id="panel-text" class="prose"></div>
+      <ul id="panel-gallery" class="gallery"></ul>
+    </div>
+  </dialog>
+
+  <!-- ===== INTRO ===== -->
+  <dialog id="dialog-intro" class="modal" aria-labelledby="intro-title">
+    <div class="modal-inner">
+      <div class="slashes slashes-sm" aria-hidden="true"></div>
+      <h2 id="intro-title" data-i18n="introTitle">Welkom aan boord</h2>
+      <p class="lead" id="intro-lead"></p>
+      <ul class="howto">
+        <li><span class="howto-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12 8 7v3h8V7l5 5-5 5v-3H8v3z" fill="currentColor"/></svg></span><span data-i18n="howDrag">Sleep over de film of gebruik de pijlen om langs de gracht te varen.</span></li>
+        <li><span class="howto-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span data-i18n="howTap">Tik op een stip in het beeld voor het verhaal en de beelden uit het archief.</span></li>
+        <li><span class="howto-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" fill="currentColor"/></svg></span><span data-i18n="howZoom">Zoom in met twee vingers of met de knoppen.</span></li>
+        <li><span class="howto-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-9 2 3h4" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span><span data-i18n="howMap">Onderaan zie je waar je bent op de route. Tik op een plek om er direct naartoe te gaan.</span></li>
+      </ul>
+      <button type="button" class="btn btn-primary btn-large" id="btn-start" data-i18n="start">Start de boottocht</button>
+    </div>
+  </dialog>
+
+  <!-- ===== COLOFON ===== -->
+  <dialog id="dialog-info" class="modal" aria-labelledby="info-title">
+    <div class="modal-inner">
+      <div class="slashes slashes-sm" aria-hidden="true"></div>
+      <h2 id="info-title" data-i18n="infoTitle">Over deze applicatie</h2>
+      <h3 data-i18n="infoHuaH">Het Utrechts Archief</h3>
+      <p data-i18n="infoHuaP">Het Utrechts Archief bewaart en ontsluit de geschiedenis van Utrecht. De beelden en verhalen in deze applicatie komen uit de collectie. Hamburgerstraat 28, 3512 NS Utrecht · hetutrechtsarchief.nl</p>
+      <h3 data-i18n="infoAppH">De applicatie</h3>
+      <p data-i18n="infoAppP">Gemaakt voor de tentoonstelling ‘Ontmoet de Oudegracht’ (maart 2027), naar aanleiding van 900 jaar Oudegracht, op basis van oude filmbeelden uit de collectie.</p>
+      <h3 data-i18n="infoMakersH">Makers</h3>
+      <p>Rachael Schaap · Grafisch Lyceum Utrecht Rayonix</p>
+      <button type="button" class="btn btn-primary" id="btn-info-close" data-i18n="close">Sluiten</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="fatal">Voor deze applicatie is JavaScript nodig.</p></noscript>
+</body>
+</html>
